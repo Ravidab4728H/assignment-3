@@ -1,0 +1,231 @@
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+/* Header */
+header {
+    background: #111a2e;
+    padding: 1rem 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #a78bfa;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #a78bfa;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 3rem 8%;
+    gap: 2rem;
+}
+
+.hero-text {
+    max-width: 35rem;
+    animation: slideIn 1.2s ease;
+}
+
+.hero-text h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.animated-text {
+    color: #a78bfa;
+    animation: colorChange 3s infinite alternate;
+}
+
+.hero-text p {
+    margin: 1rem 0 2rem;
+    line-height: 1.8;
+}
+
+.hero-image img {
+    width: min(22rem, 75vw);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 0.3rem solid #a78bfa;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    background: #8b5cf6;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #6d28d9;
+    transform: scale(1.08);
+}
+
+/* Common Sections */
+.section {
+    padding: 4rem 8%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #a78bfa;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.section p {
+    line-height: 1.8;
+}
+
+/* CSS Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.card {
+    background: #17233b;
+    padding: 2rem;
+    border-radius: 0.8rem;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-0.6rem);
+    background: #263653;
+}
+
+/* Contact Form */
+form {
+    max-width: 35rem;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+input, textarea {
+    padding: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    outline: none;
+    width: 100%;
+}
+
+textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+/* Footer */
+footer {
+    background: #111a2e;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-3rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes colorChange {
+    from {
+        color: #a78bfa;
+    }
+
+    to {
+        color: #38bdf8;
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar ul {
+        gap: 0.7rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 3rem 5%;
+    }
+}
